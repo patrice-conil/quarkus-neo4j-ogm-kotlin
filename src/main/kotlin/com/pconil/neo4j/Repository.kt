@@ -1,58 +1,71 @@
-package com.orange.camara.router.admin.sandbox
+package com.pconil.neo4j
 
-import com.orange.camara.router.configuration.Constant.DEPTH
 import jakarta.enterprise.context.RequestScoped
 import org.neo4j.ogm.session.Session
 import org.neo4j.ogm.session.SessionFactory
 
 @RequestScoped
-class SandboxRepository(
+class Repository(
     @Suppress("CdiInjectionPointsInspection") sessionFactory: SessionFactory,
-) : ISandboxRepository {
-
+) {
+    companion object{
+        const val DEPTH = 2
+    }
+    
     private val session: Session = sessionFactory.openSession()
 
-    override fun findSandboxByName(name: String): Sandbox? {
+    fun findSandboxByName(name: String): Sandbox? {
         return session.load(Sandbox::class.java, name, DEPTH)
     }
 
-    override fun createSandbox(sandbox: Sandbox): Sandbox {
+    fun createSandbox(sandbox: Sandbox): Sandbox {
         session.save(sandbox)
         return sandbox
     }
 
-    override fun deleteSandbox(name: String): Sandbox {
+    fun deleteSandbox(name: String): Sandbox {
         val sandbox = session.load(Sandbox::class.java, name, DEPTH)
         requireNotNull(sandbox) { "No sandbox found for $name" }
 
-        val req = "MATCH (r:PhoneRange)<-[hr: HAS_RANGE]-(s:Sandbox {name:'$name'})" +
-            "<-[h: HAS_API]-(a:Api) DETACH DELETE s"
+        val req = "(s:Sandbox {name:'$name'}) <-[h: HAS_API]-(a:Api) DETACH DELETE s"
         session.query(Sandbox::class.java, req, emptyMap<String, Any?>())
         return sandbox
     }
 
-    override fun findAllSandboxes(): List<Sandbox> {
+    fun findAllSandboxes(): List<Sandbox> {
         val query = "MATCH (s:Sandbox) <- [r:HAS_API] - (a:Api) RETURN s,r,a"
         val sandboxes = session.query(Sandbox::class.java, query,emptyMap<String, String>())
         return sandboxes.toList()
     }
 
-    override fun findSandboxesByServiceName(serviceName: String): List<Sandbox> {
-        val query = "MATCH (s:Sandbox) <-[r:HAS_API]-(se:Api {name:'$serviceName'}) return s,r,se"
-        return session.query(Sandbox::class.java, query, emptyMap<String, String>()).toList()
-    }
-
-    override fun findSandboxesByPhoneNumber(phoneNumber: String): List<Sandbox> {
-        val query = "MATCH (s:Sandbox) - [h:HAS_RANGE] -> (p: PhoneRange) WHERE p.begin <= '$phoneNumber' " +
-            "AND p.end >= '$phoneNumber' RETURN s,h,p"
-        return session.query(Sandbox::class.java, query, emptyMap<String, String>()).toList()
-    }
-
-    override fun updateSandbox(sandbox: Sandbox) {
+    fun updateSandbox(sandbox: Sandbox) {
         session.save(sandbox)
     }
 
-    override fun deleteAll(): String {
+    fun findApiByName(name: String): Api? {
+        return session.load(Api::class.java, name)
+    }
+
+    fun deleteApiByName(name: String) {
+        val api = session.load(Api::class.java, name)
+        requireNotNull(api) { "No api found for $name" }
+        session.delete(api)
+    }
+
+    fun createApi(api: Api): Api {
+        session.save(api)
+        return api  //session.load(Api::class.java, api.name)
+    }
+
+    fun updateApi(api: Api) {
+        session.save(api)
+    }
+
+    fun findAllApis(): List<Api> {
+        return session.loadAll(Api::class.java).toList()
+    }
+
+    fun deleteAll(): String {
         val query = "MATCH (n) DETACH DELETE n"
         session.query(query, emptyMap<String, Any?>())
         return "Clear done"

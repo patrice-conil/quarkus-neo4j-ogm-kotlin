@@ -1,4 +1,4 @@
-package com.orange.camara.router.admin.api
+package com.pconil.exposed
 
 import jakarta.validation.Valid
 import jakarta.ws.rs.Consumes

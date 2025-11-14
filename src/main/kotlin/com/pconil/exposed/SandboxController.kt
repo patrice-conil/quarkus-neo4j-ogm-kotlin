@@ -1,4 +1,4 @@
-package com.orange.camara.router.admin.sandbox
+package com.pconil.exposed
 
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.ws.rs.Consumes
