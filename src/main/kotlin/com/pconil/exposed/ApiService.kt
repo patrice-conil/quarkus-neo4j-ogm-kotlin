@@ -3,6 +3,7 @@ package com.pconil.exposed
 import com.pconil.neo4j.Api
 import com.pconil.neo4j.Repository
 import jakarta.enterprise.context.ApplicationScoped
+import jdk.internal.org.jline.utils.Colors.s
 import java.util.logging.Logger
 
 @ApplicationScoped
@@ -42,14 +43,13 @@ class ApiService(
         }
     }
 
-    private fun toUpdateApi(uiApi: UIApi): Api {
-        val api = repository.findApiByName(uiApi.name) ?: Api().apply { name =uiApi.name }
-
-        api.sandboxes.clear()
-        api.sandboxes.addAll(
-            uiApi.sandboxNames
-                .map { repository.findSandboxByName(it)!! }
-        )
-        return api
+    private fun toUpdateApi(apiData: UIApi): Api {
+        val s = apiData.sandboxNames.mapNotNull { repository.findSandboxByName(it) }
+        return repository.findApiByName(apiData.name)?.apply {
+            name = apiData.name
+            sandboxes.clear()
+            sandboxes.addAll(s)
+            logger.fine("update sandboxes ${sandboxes.map { it.name }}")
+        } ?: throw  NoSuchElementException("Api with name ${apiData.name} not found")
     }
 }

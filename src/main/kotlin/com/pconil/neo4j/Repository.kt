@@ -15,7 +15,7 @@ class Repository(
     private val session: Session = sessionFactory.openSession()
 
     fun findSandboxByName(name: String): Sandbox? {
-        return session.load(Sandbox::class.java, name, DEPTH)
+        return session.load(Sandbox::class.java, name)
     }
 
     fun createSandbox(sandbox: Sandbox): Sandbox {
@@ -27,13 +27,13 @@ class Repository(
         val sandbox = session.load(Sandbox::class.java, name, DEPTH)
         requireNotNull(sandbox) { "No sandbox found for $name" }
 
-        val req = "(s:Sandbox {name:'$name'}) <-[h: HAS_API]-(a:Api) DETACH DELETE s"
+        val req = "MATCH (s:Sandbox {name:'$name'}) OPTIONAL MATCH (s) - [h: HAS_API] ->(a:Api) DETACH DELETE s"
         session.query(Sandbox::class.java, req, emptyMap<String, Any?>())
         return sandbox
     }
 
     fun findAllSandboxes(): List<Sandbox> {
-        val query = "MATCH (s:Sandbox) <- [r:HAS_API] - (a:Api) RETURN s,r,a"
+        val query = "MATCH (s:Sandbox) OPTIONAL MATCH (s) - [r:HAS_API] -> (a:Api) RETURN s,r,a"
         val sandboxes = session.query(Sandbox::class.java, query,emptyMap<String, String>())
         return sandboxes.toList()
     }
@@ -70,4 +70,30 @@ class Repository(
         session.query(query, emptyMap<String, Any?>())
         return "Clear done"
     }
+
+    fun createRoute(route: Route): Route {
+        session.save(route)
+        return route
+    }
+
+    fun updateRoute(route: Route): Route {
+        session.save(route)
+        return route
+    }
+
+    fun findAllRoutes(): List<Route> {
+        return session.loadAll(Route::class.java).toList()
+    }
+
+    fun deleteRoute(path: String): Route {
+        val route = session.load(Route::class.java, path)
+        requireNotNull(route) { "No route found for $path" }
+        session.delete(route)
+        return route
+    }
+
+    fun findRouteByPath(path: String): Route? {
+        return session.load(Route::class.java, path)
+    }
+
 }

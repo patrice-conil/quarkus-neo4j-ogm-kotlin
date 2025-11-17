@@ -25,7 +25,7 @@ dependencies {
     implementation("io.quarkus:quarkus-mutiny")
 
     implementation("io.quarkus:quarkus-arc")
-    implementation("io.quarkus:quarkus-rest")
+    implementation("io.quarkus:quarkus-rest-jackson")
     implementation("io.quarkus:quarkus-smallrye-openapi")
     implementation("org.neo4j:neo4j-ogm-quarkus:${quarkusNeo4OgmVersion}")
 

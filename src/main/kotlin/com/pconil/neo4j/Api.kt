@@ -14,4 +14,8 @@ class Api {
     @Suppress("unused")
     @Relationship(type = "HAS_API", direction = Relationship.Direction.INCOMING)
     val sandboxes: MutableList<Sandbox> = mutableListOf()
+
+    @Suppress("unused")
+    @Relationship(type = "HAS_ROUTE", direction = Relationship.Direction.OUTGOING)
+    val routes: MutableList<Route> = mutableListOf()
 }
