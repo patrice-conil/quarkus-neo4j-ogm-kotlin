@@ -1,6 +1,5 @@
 package com.pconil.neo4j
 
-import com.pconil.neo4j.Repository.Companion.DEPTH
 import jakarta.enterprise.context.RequestScoped
 import org.neo4j.ogm.session.Session
 import org.neo4j.ogm.session.SessionFactory

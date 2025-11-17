@@ -1,6 +1,5 @@
 package com.pconil.exposed
 
-import com.fasterxml.jackson.annotation.JsonTypeName
 import jakarta.validation.Valid
 
 data class UIApi(
