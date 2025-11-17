@@ -1,5 +1,6 @@
 package com.pconil.neo4j
 
+import com.pconil.neo4j.Repository.Companion.DEPTH
 import jakarta.enterprise.context.RequestScoped
 import org.neo4j.ogm.session.Session
 import org.neo4j.ogm.session.SessionFactory
@@ -15,11 +16,11 @@ class Repository(
     private val session: Session = sessionFactory.openSession()
 
     fun findSandboxByName(name: String): Sandbox? {
-        return session.load(Sandbox::class.java, name)
+        return session.load(Sandbox::class.java, name, DEPTH)
     }
 
     fun createSandbox(sandbox: Sandbox): Sandbox {
-        session.save(sandbox)
+        session.save(sandbox, DEPTH)
         return sandbox
     }
 
@@ -39,11 +40,11 @@ class Repository(
     }
 
     fun updateSandbox(sandbox: Sandbox) {
-        session.save(sandbox)
+        session.save(sandbox, DEPTH)
     }
 
     fun findApiByName(name: String): Api? {
-        return session.load(Api::class.java, name)
+        return session.load(Api::class.java, name, DEPTH)
     }
 
     fun deleteApiByName(name: String) {
@@ -53,16 +54,16 @@ class Repository(
     }
 
     fun createApi(api: Api): Api {
-        session.save(api)
+        session.save(api, DEPTH)
         return api  //session.load(Api::class.java, api.name)
     }
 
     fun updateApi(api: Api) {
-        session.save(api)
+        session.save(api, DEPTH)
     }
 
     fun findAllApis(): List<Api> {
-        return session.loadAll(Api::class.java).toList()
+        return session.loadAll(Api::class.java, DEPTH).toList()
     }
 
     fun deleteAll(): String {
@@ -70,30 +71,4 @@ class Repository(
         session.query(query, emptyMap<String, Any?>())
         return "Clear done"
     }
-
-    fun createRoute(route: Route): Route {
-        session.save(route)
-        return route
-    }
-
-    fun updateRoute(route: Route): Route {
-        session.save(route)
-        return route
-    }
-
-    fun findAllRoutes(): List<Route> {
-        return session.loadAll(Route::class.java).toList()
-    }
-
-    fun deleteRoute(path: String): Route {
-        val route = session.load(Route::class.java, path)
-        requireNotNull(route) { "No route found for $path" }
-        session.delete(route)
-        return route
-    }
-
-    fun findRouteByPath(path: String): Route? {
-        return session.load(Route::class.java, path)
-    }
-
 }

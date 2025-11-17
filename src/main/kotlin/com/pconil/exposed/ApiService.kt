@@ -3,7 +3,6 @@ package com.pconil.exposed
 import com.pconil.neo4j.Api
 import com.pconil.neo4j.Repository
 import jakarta.enterprise.context.ApplicationScoped
-import jdk.internal.org.jline.utils.Colors.s
 import java.util.logging.Logger
 
 @ApplicationScoped
