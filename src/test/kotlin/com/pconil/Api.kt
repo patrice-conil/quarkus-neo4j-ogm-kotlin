@@ -1,4 +1,4 @@
-package com.pconil.neo4j
+package com.pconil
 
 import org.neo4j.ogm.annotation.Id
 import org.neo4j.ogm.annotation.NodeEntity

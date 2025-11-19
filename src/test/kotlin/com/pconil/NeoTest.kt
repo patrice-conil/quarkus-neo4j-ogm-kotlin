@@ -1,7 +1,5 @@
 package com.pconil
 
-import com.pconil.neo4j.Api
-import com.pconil.neo4j.Sandbox
 import io.quarkus.test.common.QuarkusTestResource
 import io.quarkus.test.junit.QuarkusTest
 import jakarta.inject.Inject
@@ -47,9 +45,10 @@ class NeoTest {
         apis = session.loadAll(Api::class.java, 2)
 
         assertThat(sandboxes.count()).isEqualTo(3)
-        // The removed sandbox still remain
+        // The removed sandbox is still there
         assertThat(apis.first { it.name == "a2" }?.sandboxes?.size).isEqualTo(3)
 
+        // So try again ...
         a2.sandboxes.clear()
         a2.sandboxes.addAll(listOf(s1, s3))
 
@@ -65,6 +64,5 @@ class NeoTest {
 
     fun createSandbox(name: String) = Sandbox().apply {
         this.name = name
-        entrypoint = "http://localhost:8080"
     }
 }
