@@ -1,4 +1,4 @@
-package com.pconil.neo4j
+package com.pconil
 
 import org.neo4j.ogm.annotation.Id
 import org.neo4j.ogm.annotation.NodeEntity
@@ -11,8 +11,6 @@ class Sandbox {
     @Property(name = "name")
     var name: String = "name"
 
-    lateinit var entrypoint: String
-
-    @Relationship(type =  "HAS_API", direction = Relationship.Direction.OUTGOING)
+    @Relationship(type =  "EXPOSES_API", direction = Relationship.Direction.OUTGOING)
     val apis: MutableList<Api> = mutableListOf()
 }

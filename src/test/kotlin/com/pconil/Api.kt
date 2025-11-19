@@ -1,4 +1,4 @@
-package com.pconil.neo4j
+package com.pconil
 
 import org.neo4j.ogm.annotation.Id
 import org.neo4j.ogm.annotation.NodeEntity
@@ -12,6 +12,6 @@ class Api {
     var name: String = "name"
 
     @Suppress("unused")
-    @Relationship(type = "HAS_API", direction = Relationship.Direction.INCOMING)
+    @Relationship(type = "EXPOSES_API", direction = Relationship.Direction.INCOMING)
     val sandboxes: MutableList<Sandbox> = mutableListOf()
 }

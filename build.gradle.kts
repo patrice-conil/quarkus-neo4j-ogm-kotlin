@@ -25,7 +25,7 @@ dependencies {
     implementation("io.quarkus:quarkus-mutiny")
 
     implementation("io.quarkus:quarkus-arc")
-    implementation("io.quarkus:quarkus-rest")
+    implementation("io.quarkus:quarkus-rest-jackson")
     implementation("io.quarkus:quarkus-smallrye-openapi")
     implementation("org.neo4j:neo4j-ogm-quarkus:${quarkusNeo4OgmVersion}")
 
@@ -39,6 +39,8 @@ dependencies {
     }
     testImplementation("io.quarkus:quarkus-junit5")
     testImplementation("io.rest-assured:rest-assured")
+    testImplementation("org.apache.logging.log4j:log4j-api:2.25.2")
+    testImplementation("org.apache.logging.log4j:log4j-core:2.25.2")
 }
 
 group = "com.pconil"
