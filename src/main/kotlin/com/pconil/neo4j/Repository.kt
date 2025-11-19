@@ -5,6 +5,7 @@ import org.neo4j.ogm.session.Session
 import org.neo4j.ogm.session.SessionFactory
 
 @RequestScoped
+@Suppress("TooManyFunctions")
 class Repository(
     @Suppress("CdiInjectionPointsInspection") sessionFactory: SessionFactory,
 ) {
@@ -27,13 +28,13 @@ class Repository(
         val sandbox = session.load(Sandbox::class.java, name, DEPTH)
         requireNotNull(sandbox) { "No sandbox found for $name" }
 
-        val req = "MATCH (s:Sandbox {name:'$name'}) OPTIONAL MATCH (s) - [h: HAS_API] ->(a:Api) DETACH DELETE s"
+        val req = "MATCH (s:Sandbox {name:'$name'}) OPTIONAL MATCH (s) - [h: EXPOSES_API] ->(a:Api) DETACH DELETE s"
         session.query(Sandbox::class.java, req, emptyMap<String, Any?>())
         return sandbox
     }
 
     fun findAllSandboxes(): List<Sandbox> {
-        val query = "MATCH (s:Sandbox) OPTIONAL MATCH (s) - [r:HAS_API] -> (a:Api) RETURN s,r,a"
+        val query = "MATCH (s:Sandbox) OPTIONAL MATCH (s) - [r:EXPOSES_API] -> (a:Api) RETURN s,r,a"
         val sandboxes = session.query(Sandbox::class.java, query,emptyMap<String, String>())
         return sandboxes.toList()
     }

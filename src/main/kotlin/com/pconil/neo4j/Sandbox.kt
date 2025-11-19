@@ -13,6 +13,6 @@ class Sandbox {
 
     lateinit var entrypoint: String
 
-    @Relationship(type =  "HAS_API", direction = Relationship.Direction.OUTGOING)
+    @Relationship(type =  "EXPOSES_API", direction = Relationship.Direction.OUTGOING)
     val apis: MutableList<Api> = mutableListOf()
 }

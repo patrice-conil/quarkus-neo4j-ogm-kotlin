@@ -39,6 +39,8 @@ dependencies {
     }
     testImplementation("io.quarkus:quarkus-junit5")
     testImplementation("io.rest-assured:rest-assured")
+    testImplementation("org.apache.logging.log4j:log4j-api:2.25.2")
+    testImplementation("org.apache.logging.log4j:log4j-core:2.25.2")
 }
 
 group = "com.pconil"

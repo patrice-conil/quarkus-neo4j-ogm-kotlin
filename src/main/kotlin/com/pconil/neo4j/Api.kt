@@ -12,6 +12,6 @@ class Api {
     var name: String = "name"
 
     @Suppress("unused")
-    @Relationship(type = "HAS_API", direction = Relationship.Direction.INCOMING)
+    @Relationship(type = "EXPOSES_API", direction = Relationship.Direction.INCOMING)
     val sandboxes: MutableList<Sandbox> = mutableListOf()
 }
